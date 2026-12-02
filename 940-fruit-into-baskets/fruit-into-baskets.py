@@ -15,7 +15,7 @@ class Solution:
                 if dict[fruit] == 0:
                    del dict[fruit]
                 low+=1
-                
+
             max_fruit=high-low+1
             result=max(result,max_fruit)
             high+=1
