@@ -1,12 +1,20 @@
 class Solution:
     def findDuplicate(self, nums: List[int]) -> int:
-        if len(nums)==1:
-            return nums[0]
+        slow=0
+        fast=0
+        #we will find meeting point first
+        while True:
+            slow=nums[slow]
+            fast=nums[fast]
+            fast=nums[fast]
+            if slow==fast:
+                break
+
+        # now we are going to find starting point of a cycle
+        slow=0
+        while slow!=fast:
+            slow=nums[slow]
+            fast=nums[fast]
+        return slow
+
             
-        my_set=set()
-        for i in range(len(nums)):
-            if nums[i] in my_set:
-               return nums[i]
-            else:
-                 my_set.add(nums[i])
-        return -1
