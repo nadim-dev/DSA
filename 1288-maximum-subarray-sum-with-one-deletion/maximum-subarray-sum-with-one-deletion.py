@@ -9,5 +9,5 @@ class Solution:
             onedelete=max(nodelete,onedelete+arr[i])
             nodelete=max(nodelete+arr[i],arr[i])
             ans=max(ans,max(onedelete,nodelete))
-
+            
         return ans
