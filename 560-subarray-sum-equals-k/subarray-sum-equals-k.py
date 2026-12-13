@@ -1,26 +1,18 @@
 class Solution:
     def subarraySum(self, nums: List[int], k: int) -> int:
-        prefixSum=[nums[0]]
-        count=0
+        sum=0
         freq={}
-        for i in range(1,len(nums)):
-            prefixSum.append(prefixSum[i-1]+nums[i])
-        
-        for i in range(len(prefixSum)):
+        freq[0]=1
+        count=0
 
-            if prefixSum[i] == k:
-                count+=1
-            
-            rem=prefixSum[i]-k
-
-            if rem in freq:
-                count += freq[rem]
-
-            if prefixSum[i] in freq:
-                freq[prefixSum[i]] += 1
-            else:
-                freq[prefixSum[i]] = 1
-            
+        for i in range(0,len(nums)):
+            sum+=nums[i]
+            ques=sum-k
+            if ques in freq:
+              count+=freq[ques]
+             
+            freq[sum]=freq.get(sum,0)+1
+             
              
         return count
 
