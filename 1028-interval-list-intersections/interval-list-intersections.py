@@ -12,11 +12,10 @@ class Solution:
             end2=secondList[j][1]
              
             # condition of intersection
-            if (end1>=start2 and end1<=end2) or (end2>=start1 and end2<=end1):
-                if end1<=end2:
+            if (end1>=start2 and end1<=end2):
                     results.append([max(start1,start2),end1])
                     i+=1
-                else:
+            elif (end2>=start1 and end2<=end1):
                     results.append([max(start1,start2),end2])
                     j+=1
             else:
