@@ -1,14 +1,18 @@
 class Solution:
     def removeDuplicates(self, s: str, k: int) -> str:
-        checkIndex=-(k-1)
+        result=""
         stack=[]
         for i in range(len(s)):
-            char=s[i]
+             char=s[i]
+             if len(stack) and stack[-1][0] == char:
+                stack[-1][1]+=1
+                if stack[-1][1] == k:
+                        stack.pop()
+             else:
+              stack.append([char,1])
 
-            if len(stack)>=k-1 and all(char == c for c in stack[-(k-1):]):
-                for i in range(k-1):
-                    stack.pop()
-                continue
-            
-            stack.append(char)
-        return "".join(stack)
+        for i in stack:
+            result+=i[0]*i[1]
+               
+
+        return result
